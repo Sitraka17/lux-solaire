@@ -1,6 +1,13 @@
+<!doctype html>
+<html lang="__LANG__">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solaire Luxembourg — tableau de bord Leneda</title>
+<link rel="canonical" href="__CANONICAL__">
+<meta property="og:url" content="__CANONICAL__">
+<link rel="alternate" hreflang="en" href="https://lux-solaire.vercel.app/">
+<link rel="alternate" hreflang="fr" href="https://lux-solaire.vercel.app/fr">
+<link rel="alternate" hreflang="x-default" href="https://lux-solaire.vercel.app/">
 <style>
   :root{
     --paper:#F4F5F1; --card:#FFFFFF; --ink:#1D2734; --ink-2:#5A6472; --ink-3:#6B7380;
@@ -24,7 +31,11 @@
   .seriesbar a:hover{color:var(--amber-deep);border-color:var(--line);background:var(--paper)}
   .seriesbar a.cur{color:var(--amber-deep);background:var(--amber-soft);border-color:var(--amber)}
   .seriesbar .arw{color:var(--ink-3);opacity:.55;font-size:12px}
-  @media(max-width:640px){.seriesbar{border-radius:14px}.seriesbar nav{margin-left:0;width:100%}.seriesbar .arw{display:none}}
+  .seriesbar .langtoggle{display:inline-flex;gap:2px;align-items:center;font-family:var(--mono);font-size:11px;font-weight:650;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--paper)}
+  .seriesbar .langtoggle a{padding:3px 9px;border-radius:999px;color:var(--ink-3);text-decoration:none;letter-spacing:.05em;border:none}
+  .seriesbar .langtoggle a:hover{background:var(--amber-soft);color:var(--amber-deep)}
+  .seriesbar .langtoggle a.cur{background:var(--amber);color:#fff}
+  @media(max-width:640px){.seriesbar{border-radius:14px}.seriesbar nav{margin-left:0;width:100%}.seriesbar .arw{display:none}.seriesbar .langtoggle{margin-left:auto}}
   .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-deep);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .eyebrow::before{content:"";width:26px;height:2px;background:var(--amber)}
   h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.015em;margin:0 0 0;text-wrap:balance;max-width:20ch}
@@ -138,6 +149,7 @@
 <div class="seriesbar">
   <span class="sb-label">Série open-data · Luxembourg</span>
   <nav aria-label="La série de tableaux de bord"><a class="cur" aria-current="page" href="https://lux-solaire.vercel.app">lux-solaire</a><span class="arw" aria-hidden="true">→</span><a href="https://lux-entreprendre.vercel.app" target="_blank" rel="noopener">lux-entreprendre</a><span class="arw" aria-hidden="true">→</span><a href="https://lux-conseil.vercel.app" target="_blank" rel="noopener">lux-conseil</a><span class="arw" aria-hidden="true">→</span><a href="https://index.sitraka.lu" target="_blank" rel="noopener">Index.lu</a></nav>
+  <span class="langtoggle"><!--LANGTOGGLE--></span>
 </div>
 <header>
   <h1>Le <span class="sun">solaire</span> domine le parc de production décentralisé</h1>
