@@ -1,4 +1,6 @@
 ﻿reading_date,previous_reading_date,change,lau2,commune,canton,technology,technology_leneda,capacity_kw,threshold_kw_excl,note,other_commune,source_url
+2026-11-30,2026-11-23,appeared,110,Steinfort,Capellen,pv,Installation photovoltaïque,199.0,100,,,https://data.public.lu/fr/datasets/la-production-denergie-electrique-au-luxembourg/
+2026-11-30,2026-11-23,appeared,505,Weiswampach,Clervaux,pv,Installation photovoltaïque,110.4,100,,,https://data.public.lu/fr/datasets/la-production-denergie-electrique-au-luxembourg/
 2026-11-23,2026-11-16,appeared,504,Troisvierges,Clervaux,pv,Installation photovoltaïque,199.8,100,,,https://data.public.lu/fr/datasets/la-production-denergie-electrique-au-luxembourg/
 2026-11-23,2026-11-16,appeared,1105,Junglinster,Grevenmacher,pv,Installation photovoltaïque,106.02,100,,,https://data.public.lu/fr/datasets/la-production-denergie-electrique-au-luxembourg/
 2026-11-23,2026-11-16,disappeared,110,Steinfort,Capellen,pv,Installation photovoltaïque,199.0,100,,,https://data.public.lu/fr/datasets/la-production-denergie-electrique-au-luxembourg/
