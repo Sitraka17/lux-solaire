@@ -1477,7 +1477,7 @@ def write_seo(groups):
     rows = []
     for paths, cdates in groups:
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE}{p}"/>' for c, p in paths)
-        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{dict(paths)["en"]}"/>'
+        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{dict(paths).get("en", paths[0][1])}"/>'
         rows += [f"<url><loc>{SITE}{p}</loc><lastmod>{cdates[c]}</lastmod>{alts}</url>" for c, p in paths]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -1946,6 +1946,7 @@ def render_all(data):
             out.write_text(page)
             checked.append((str(out.relative_to(ROOT)), page, lang, "sim" if sim else "dash"))
     # pages par commune et « Pour les communes » (reprennent le style des pages rendues)
+    import actus
     import communes
     csrc = (ROOT / "scripts" / "communes.py").read_text() + (ROOT / "scripts" / "ossature.py").read_text()
     cdates_c = {lang: content_date("communes_" + lang, [csrc, json.dumps(blobs[lang], ensure_ascii=False, sort_keys=True),
@@ -1963,7 +1964,7 @@ def render_all(data):
                  "(corriger la phrase dans le gabarit, les dictionnaires i18n ou communes.py) :\n  "
                  + "\n  ".join(problems[:40]) + (f"\n  … et {len(problems) - 40} autres" if len(problems) > 40 else ""))
     print(f"barèmes : {len(checked)} pages contrôlées contre scripts/baremes.json (version {baremes.B['version']})")
-    write_seo([(LANG_PATHS, cdates), (SIM_PATHS, cdates_sim)] + groups_c)
+    write_seo([(LANG_PATHS, cdates), (SIM_PATHS, cdates_sim)] + groups_c + actus.write_all(ROOT, PERSON))
     print(f"{len(groups_c) * len(DASH_LANGS)} pages communales et « pour les communes » écrites "
           f"({len(groups_c)} × {'/'.join(DASH_LANGS)})")
     print(f"{len(LANG_PATHS) + len(SIM_PATHS)} pages rebuilt (tableau de bord et simulateur × {'/'.join(SIM_LANGS)}) : "

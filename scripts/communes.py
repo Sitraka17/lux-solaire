@@ -942,7 +942,7 @@ def _shell(lang, title, desc, canonical, alternates, style, masthead, body, json
     i = body.rindex('<footer class="colophon"')        # le colophon reste hors de <main>
     main, foot = body[:i], body[i:]
     alt = "".join(f'<link rel="alternate" hreflang="{c}" href="{u}">' for c, u in alternates)
-    alt += f'<link rel="alternate" hreflang="x-default" href="{dict(alternates)["en"]}">'
+    alt += f'<link rel="alternate" hreflang="x-default" href="{dict(alternates).get("en", canonical)}">'
     return (f'<!doctype html>\n<html lang="{HTML_LANG.get(lang, lang)}">\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
