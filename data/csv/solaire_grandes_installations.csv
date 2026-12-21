@@ -1,4 +1,5 @@
 ﻿reading_date,previous_reading_date,change,lau2,commune,canton,technology,technology_leneda,capacity_kw,threshold_kw_excl,note,other_commune,source_url
+2026-12-21,2026-12-14,appeared,304,Luxembourg,Luxembourg,pv,Installation photovoltaïque,198.9,100,,,https://data.public.lu/fr/datasets/la-production-denergie-electrique-au-luxembourg/
 2026-12-14,2026-11-30,appeared,204,Esch-sur-Alzette,Esch,pv,Installation photovoltaïque,1107.0,100,,,https://data.public.lu/fr/datasets/la-production-denergie-electrique-au-luxembourg/
 2026-12-14,2026-11-30,appeared,104,Käerjeng,Capellen,pv,Installation photovoltaïque,563.56,100,,,https://data.public.lu/fr/datasets/la-production-denergie-electrique-au-luxembourg/
 2026-12-14,2026-11-30,appeared,504,Troisvierges,Clervaux,pv,Installation photovoltaïque,399.9,100,,,https://data.public.lu/fr/datasets/la-production-denergie-electrique-au-luxembourg/

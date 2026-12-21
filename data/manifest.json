@@ -1,6 +1,6 @@
 {
  "site": "lux-solaire",
- "content_date": "2026-12-15",
+ "content_date": "2026-12-21",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "sources": [
   "https://data.public.lu/fr/datasets/la-production-denergie-electrique-au-luxembourg/",
@@ -130,13 +130,13 @@
   {
    "path": "/data/csv/solaire_grandes_installations.csv",
    "format": "text/csv",
-   "rows": 33,
+   "rows": 34,
    "title": {
-    "fr": "Lignes de plus de 100 kW apparues ou disparues entre deux relevés (33 lignes)",
-    "en": "Rows over 100 kW that appeared or disappeared between two readings (33 rows)",
-    "lb": "Zeilen iwwer 100 kW, déi tëscht zwee Relevéen dobäikomm oder ewechgefall sinn (33 Zeilen)",
-    "de": "Zeilen über 100 kW, die zwischen zwei Erhebungen hinzugekommen oder weggefallen sind (33 Zeilen)",
-    "pt": "Linhas acima de 100 kW que surgiram ou desapareceram entre dois levantamentos (33 linhas)"
+    "fr": "Lignes de plus de 100 kW apparues ou disparues entre deux relevés (34 lignes)",
+    "en": "Rows over 100 kW that appeared or disappeared between two readings (34 rows)",
+    "lb": "Zeilen iwwer 100 kW, déi tëscht zwee Relevéen dobäikomm oder ewechgefall sinn (34 Zeilen)",
+    "de": "Zeilen über 100 kW, die zwischen zwei Erhebungen hinzugekommen oder weggefallen sind (34 Zeilen)",
+    "pt": "Linhas acima de 100 kW que surgiram ou desapareceram entre dois levantamentos (34 linhas)"
    },
    "source": "https://data.public.lu/fr/datasets/la-production-denergie-electrique-au-luxembourg/",
    "notes": {
