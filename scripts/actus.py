@@ -71,8 +71,8 @@ ARTICLES = [
     {"slug": "e-community-differdange-prix-inscription", "court": "e-community",
      "titre": "e-community de Differdange : combien on gagne, combien on paie",
      "desc": "Prix de vente et d'achat, frais, cotisation, inscription et sortie : les tarifs publiés de l'e-community de Differdange, expliqués.",
-     "chapo": "À Differdange, un habitant peut vendre son surplus solaire à ses voisins <strong>7,5 centimes le kWh</strong>. "
-              "Un voisin sans panneaux peut l'acheter <strong>10 ou 15,1 centimes</strong>, selon la distance. Voici tous les frais, y compris ceux qu'on oublie.",
+     "chapo": "À Differdange, un habitant peut vendre son surplus solaire à ses voisins <strong>7,5 centimes le kWh</strong>, hors TVA. "
+              "Un voisin sans panneaux peut l'acheter <strong>10 ou 15,1 centimes</strong> hors TVA, selon la distance. Voici tous les frais, y compris ceux qu'on oublie.",
      "corps": "<h2>Les tarifs</h2>" + tableau(1, "Tarifs publiés par l'e-community, tous hors TVA.", ["", "Vous vendez", "Vous achetez"], [
          ("Prix du kWh, à moins de 300 m", "7,5 ct", "10 ct"),
          ("Prix du kWh, ailleurs dans la commune", "7,5 ct", "15,1 ct"),
