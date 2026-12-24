@@ -17,11 +17,13 @@ const MAX_BODY = 1024;   // un événement réel fait moins de 200 octets
 const HOME = /^\/(?:(?:fr|de|lb|pt)\/)?$/;
 const COMMUNE = /^\/(?:municipality|fr\/commune|de\/gemeinde|lb\/gemeng|pt\/municipio)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/$/;
 const FORM = /^\/(?:for-municipalities|fr\/pour-les-communes|de\/fuer-gemeinden|lb\/fir-gemengen|pt\/para-os-municipios)\/$/;
+// guides /fr/actualites/ (scripts/actus.py), en français seulement
+const GUIDE = /^\/fr\/actualites\/(?:(?:e-community-differdange-prix-inscription|pompe-a-chaleur-differdange-aides|panneaux-solaires-batterie-differdange-aides)\/)?$/;
 const HOST = /^(?=.{1,60}$)[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/;
 const COPY = new Set(["rt-copy", "rt-copy-txt", "rt-copy-bib"]);
 
 const pageOk = (p) => {
-  if (HOME.test(p) || FORM.test(p)) return true;
+  if (HOME.test(p) || FORM.test(p) || GUIDE.test(p)) return true;
   const m = COMMUNE.exec(p);
   return !!m && SLUGS.has(m[1]);
 };
@@ -33,6 +35,7 @@ const TARGET = {
   copy: (x) => COPY.has(x),
   contact: (x) => x === "hello@sitraka.lu" || x === "sitraka.lu/contact",
   sim: (x) => x === "",
+  simville: (x) => x === "",   // clic d'un guide vers le simulateur de la Ville
   page: (x) => SLUGS.has(x),
   land: (x) => x === "",
 };

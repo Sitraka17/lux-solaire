@@ -12,7 +12,8 @@ import ossature
 
 SITE = "https://solaire.sitraka.lu"
 BASE = "/fr/actualites/"
-VERIFIE, VERIFIE_ISO = "21 décembre 2026", "2026-12-21"
+VERIFIE, VERIFIE_ISO = "21 décembre 2026", "2026-12-21"   # défaut ; un article relu après porte son propre « verifie »
+MODIFIE_ISO = "2026-12-24"   # dernière modification du texte (sitemap et données structurées)
 SIMU = "https://communes.sitraka.lu/differdange/rapide/"
 GUI = ("https://guichet.public.lu/fr/citoyens/aides/logement-construction/klimabonus-2026/aide-installations-techniques.html",
        "Guichet.lu, aide aux installations techniques, Klimabonus 2026")
@@ -22,6 +23,8 @@ REG = ("https://differdange.lu/wp-content/uploads/2026/06/Reglement-communal-Dif
        "Ville de Differdange, règlement Diff Primes, version 3.2 (PDF)")
 ENO = ("https://www.enoprimes.lu/fr/residentiels/primes-renovation-energetique/prime-chauffage/prime-pompe-a-chaleur/",
        "enoprimes, prime pompe à chaleur")
+EN10 = ("https://www.enoprimes.lu/fr/residentiels/enoprimes/actions-speciales/", "enoprimes, actions spéciales")
+BAL = ("https://www.klima-agence.lu/en/producing-electricity-your-own-balcony", "Klima-Agence, produire son électricité sur son balcon (en anglais)")
 TAR = ("https://differdange.e-community.lu/pricing", "e-community de Differdange, tarifs")
 FAQ = ("https://differdange.e-community.lu/faq", "e-community de Differdange, questions fréquentes")
 CTR = ("https://differdange.e-community.lu/terms", "e-community de Differdange, contrat et conditions")
@@ -70,6 +73,8 @@ def _pv():
 ARTICLES = [
     {"slug": "e-community-differdange-prix-inscription", "court": "e-community",
      "titre": "e-community de Differdange : combien on gagne, combien on paie",
+     "seo": "e-community Differdange : prix, frais et inscription",
+     "calcul": ("Calculer ce que rapporte votre surplus, en quatre questions", SIMU + "?proj=B"),
      "desc": "Prix de vente et d'achat, frais, cotisation, inscription et sortie : les tarifs publiés de l'e-community de Differdange, expliqués.",
      "chapo": "À Differdange, un habitant peut vendre son surplus solaire à ses voisins <strong>7,5 centimes le kWh</strong>, hors TVA. "
               "Un voisin sans panneaux peut l'acheter <strong>10 ou 15,1 centimes</strong> hors TVA, selon la distance. Voici tous les frais, y compris ceux qu'on oublie.",
@@ -95,14 +100,18 @@ ARTICLES = [
      "sources": [TAR, CTR, FAQ, KAP]},
     {"slug": "pompe-a-chaleur-differdange-aides", "court": "Pompe à chaleur",
      "titre": "Pompe à chaleur à Differdange : les aides, et dans quel ordre les demander",
+     "seo": "Pompe à chaleur à Differdange : aides et démarches", "verifie": "24 décembre 2026",
+     "calcul": ("Calculer votre reste à payer, en quatre questions", SIMU + "?proj=C"),
      "desc": "Jusqu'à 12 000 € de l'État et 5 000 € de la Ville pour remplacer une chaudière. Une prime se demande avant de commander, les autres après.",
-     "chapo": "Pour remplacer une chaudière au gaz ou au mazout dans une maison existante, l'État verse <strong>jusqu'à 12 000 €</strong> et la Ville "
+     "chapo": "Pour remplacer une chaudière au gaz ou au mazout, ou un chauffage électrique direct, dans une maison existante, l'État verse <strong>jusqu'à 12 000 €</strong> et la Ville "
               "<strong>jusqu'à 5 000 €</strong>. Une troisième prime existe, mais elle se perd si la commande est signée trop tôt.",
-     "corps": "<h2>Les trois aides</h2>" + tableau(1, "Pompe à chaleur air-eau, maison existante, à la place d'une chaudière fossile.", ["", "Montant", "Quand la demander"], [
+     "corps": "<h2>Les trois aides</h2>" + tableau(1, "Pompe à chaleur air-eau, maison existante, à la place d'une chaudière fossile ou d'un chauffage électrique direct.", ["", "Montant", "Quand la demander"], [
          ("État (Klimabonus)", "12 000 € si la commande est passée avant le 1<sup>er</sup> juillet 2027, sinon 10 000 €", "après les travaux"),
          ("Ville (Diff Primes)", "la moitié de l'aide de l'État, 5 000 € au plus", "après l'accord de l'État, dans les 6 mois"),
-         ("Fournisseur (enoprimes)", "1 700 à 2 500 €, selon le projet", "<strong>avant de signer la commande</strong>")])
-     + "<p>Sans chaudière à remplacer, l'aide de l'État descend à 8 000 €, ou 6 000 € pour une commande passée après le 30 juin 2027.</p>"
+         ("Fournisseur (enoprimes)", "1 700 à 2 500 €, selon le projet, plus 1 000 € pour une offre de prime datée au plus tard du 30 juin 2027 (700 € pour une pompe hybride)", "<strong>avant de signer la commande</strong>")])
+     + "<p>Sans ancien chauffage de ce type à remplacer, l'aide de l'État descend à 8 000 €, ou 6 000 € pour une commande passée après le 30 juin 2027.</p>"
+     "<h2>Deux aides de l'État qu'on oublie</h2><ul><li><strong>La cuve à mazout :</strong> 1 500 € pour l'enlever ou la neutraliser et la recycler, quand vous remplacez une chaudière au mazout.</li>"
+     "<li><strong>Les radiateurs et les tuyaux :</strong> si le réseau de chauffage doit être adapté, l'État paie la moitié des coûts, 2 000 € au plus pour une maison.</li></ul>"
      "<h2>Avant de signer</h2>" + etapes([
          ("Faites ouvrir le dossier enoprimes.", "C'est l'entreprise partenaire qui s'en charge, avant la signature."),
          ("Interrogez la commune.", "Une autorisation de bâtir peut être nécessaire selon l'installation."),
@@ -115,16 +124,21 @@ ARTICLES = [
      "pourra déduire l'aide de l'État de votre facture. Vous n'aurez plus à avancer cette part.</p>"
      "<p><strong>30 juin 2027 :</strong> dernier jour de commande pour les 2 000 € de plus de l'État. La facture doit suivre avant la fin de 2028.</p>",
      "liens": [("Estimer votre reste à payer et vos économies", SIMU + "?proj=C")],
-     "sources": [GUI, REG, ENO]},
+     "sources": [GUI, REG, ENO, EN10]},
     {"slug": "panneaux-solaires-batterie-differdange-aides", "court": "Panneaux et batterie",
      "titre": "Panneaux solaires et batterie à Differdange : combien donnent l'État et la Ville",
+     "seo": "Panneaux solaires à Differdange : aides État et Ville",
+     "calcul": ("Calculer votre reste à payer, en quatre questions", SIMU + "?proj=B"),
      "desc": "Pour 10 kWc de panneaux, l'État donne 8 250 € et la Ville 4 125 €. Les montants par taille, la batterie, le balcon et le préfinancement.",
      "chapo": f"Pour une installation de 10 kWc, l'État donne <strong>{eur(aide_pv(10))}</strong> et la Ville de Differdange "
               f"<strong>{eur(commune(aide_pv(10), 5000))}</strong>. Voici les montants pour les autres tailles, et pour une batterie.",
      "corps": "<h2>Les montants par taille</h2>" + tableau(1, "Aides estimées. Notre calcul, à partir de la formule de l'État et du règlement de la Ville.", ["", "État", "Ville", "Total"], _pv())
      + "<p>La Ville verse la moitié de l'aide de l'État, avec un plafond de 5 000 € pour les panneaux et de 1 125 € pour la batterie. "
      "Ses aides sont réservées aux particuliers et dépendent du budget disponible.</p>"
-     "<h2>Un panneau de balcon</h2><p>Pour une petite installation de moins de 0,8 kWc, la Ville rembourse la moitié du prix, jusqu'à 500 €.</p>"
+     "<h2>Un panneau de balcon</h2><p>Pour une petite installation de moins de 0,8 kWc, la Ville rembourse la moitié du prix, jusqu'à 500 €. "
+     "Elle demande une copie de la facture et une photo de l'installation. L'État, lui, ne donne pas d'aide pour ces kits, et l'onduleur ne doit pas dépasser 799 W.</p>"
+     "<h2>Le nettoyage des panneaux</h2><p>La Ville paie la moitié de la facture, 300 € au plus. Il faut être inscrit et actif sur sa plateforme de partage, "
+     "l'<a href=\"/fr/actualites/e-community-differdange-prix-inscription/\">e-community</a>.</p>"
      "<h2>Ne pas avancer l'aide de l'État</h2><p>Avec le préfinancement, l'installateur déduit l'aide de l'État de la facture finale. Deux conditions comptent : "
      "il doit être inscrit au registre officiel, et l'acompte ne peut pas dépasser 30 % du prix. L'aide de la Ville, elle, arrive toujours après.</p>"
      "<h2>Les étapes</h2>" + etapes([
@@ -134,7 +148,7 @@ ARTICLES = [
          ("Demandez l'aide de la Ville dans les 6 mois.", "Le délai part du document qui confirme l'aide de l'État.")]),
      "liens": [("Estimer votre reste à payer et vos économies", SIMU + "?proj=B"),
                ("Voir le solaire à Differdange en chiffres", "/fr/commune/differdange/")],
-     "sources": [GUI, PRE, REG, LEN, TVA]},
+     "sources": [GUI, PRE, REG, BAL, LEN, TVA]},
 ]
 
 CSS = """<style>
@@ -148,6 +162,7 @@ CSS = """<style>
   .art table.art-t th:last-child,.art table.art-t td:last-child{padding-right:0}.art table.art-t tbody tr:last-child>*{border-bottom:0}
   .art a,.art-lien a{color:var(--amber-text)}
   .art-ol{padding-left:1.3em;margin:10px 0}.art-ol li{margin:0 0 9px;padding-left:.25em}
+  .art-calc{font-size:16.5px;margin:16px 0 0}.art-calc a{font-weight:600}
   .art-go{border-top:1.5px solid var(--ink);margin-top:34px;padding-top:14px}.art-go p{margin:0 0 8px}.art-go a{font-weight:600}
   .art-src{font-size:14px!important}.art-src li{font-size:14px;margin-bottom:4px}
   .art-l{list-style:none;padding:0;margin:26px 0 0}.art-l li{border-top:1px solid var(--line);padding:18px 0}.art-l h2{margin:0 0 6px}.art-l p{margin:0;color:var(--ink-2)}
@@ -160,10 +175,23 @@ AVERT = ("Page d'information indépendante, qui n'est pas publiée par la Ville.
 def _typo(t):
     """Espaces insécables du français, dans le texte seulement (jamais dans les balises)."""
     def f(x):
-        x = re.sub(r" (?=[:;?!»])", "\u00a0", x).replace("« ", "«\u00a0")
+        x = re.sub(r" (?=[;?!])", "\u202f", re.sub(r" (?=[:»])", "\u00a0", x)).replace("« ", "«\u00a0")
         x = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "\u00a0", x)
         return re.sub(r"(?<=\d) (?=(?:€|ct|kWh|kWc|m\b|mois|jours|centimes))", "\u00a0", x)
     return "".join(x if x.startswith("<") else f(x) for x in re.split(r"(<[^>]+>)", t))
+
+
+CLICS = """<script>/* clics vers le simulateur de la Ville : total par jour, sans cookie (functions/e.js) */
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="https://communes.sitraka.lu/differdange/"]');if(a&&window.solEv)window.solEv("simville")},true);</script>
+"""
+
+
+def _injecter(p, avant, bloc):
+    """Place (ou remplace) le bloc de liens juste avant le repère, dans une page déjà rendue."""
+    s = re.sub(r"<!--ACTUS-->.*?<!--/ACTUS-->\n?", "", p.read_text(), flags=re.S)
+    assert s.count(avant) == 1, f"{p} : repère {avant} introuvable ou multiple"
+    i = s.index(avant)
+    p.write_text(s[:i] + "<!--ACTUS--><style>.art-lien a{color:var(--amber-text)}</style>" + _typo(bloc) + "<!--/ACTUS-->\n" + s[i:])
 
 
 def write_all(root, person):
@@ -176,38 +204,44 @@ def write_all(root, person):
     foot = communes._colophon(h, common, [AVERT])
     home = ("Le photovoltaïque au Luxembourg", "/fr/")
 
-    def ecrire(path, titre, desc, body, crumbs, node):
+    def ecrire(path, titre, desc, body, crumbs, node, article=False, verifie=VERIFIE):
         url = SITE + path
         ld = {"@context": "https://schema.org", "@graph": [node, communes._breadcrumb(url, [(n, SITE + (u or path)) for n, u in crumbs])]}
         f = root / path.strip("/") / "index.html"
         f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_text(communes._shell("fr", titre, desc, url, [("fr", url)], style, mast,
-                                     f'{CSS}<article class="art">{ossature.crumbs(crumbs, "fr")}{_typo(body)}</article>{foot}', ld))
-        return ((("fr", path),), {"fr": VERIFIE_ISO})
+        page = communes._shell("fr", titre, desc, url, [("fr", url)], style, mast,
+                                     f'{CSS}<article class="art">{ossature.crumbs(crumbs, "fr")}{_typo(body)}</article>{foot}', ld)
+        if article:
+            page = page.replace('property="og:type" content="website"', 'property="og:type" content="article"')
+        page = page.replace("Montants vérifiés le " + VERIFIE, "Montants vérifiés le " + verifie)
+        f.write_text(page.replace("</html>", CLICS + "</html>"))
+        return ((("fr", path),), {"fr": MODIFIE_ISO})
 
     groups = []
     for a in ARTICLES:
         path = BASE + a["slug"] + "/"
-        body = (f'<h1>{a["titre"]}</h1><p class="standfirst">{a["chapo"]}</p><p class="art-d">Sitraka Forler, montants vérifiés le {VERIFIE}</p>'
+        body = (f'<h1>{a["titre"]}</h1><p class="standfirst">{a["chapo"]}</p><p class="art-d">Sitraka Forler, montants vérifiés le {a.get("verifie", VERIFIE)}</p>'
+                f'<p class="art-calc"><a href="{a["calcul"][1]}">{a["calcul"][0]}</a></p>'
                 + a["corps"] + '<div class="art-go">' + "".join(f'<p><a href="{u}">{t}</a></p>' for t, u in a["liens"]) + "</div>"
                 + '<h2>Sources</h2><ul class="art-src">' + "".join(f'<li><a href="{u}">{t}</a></li>' for u, t in a["sources"]) + "</ul>"
                 + "<h2>À lire aussi</h2><ul>" + "".join(f'<li><a href="{BASE}{o["slug"]}/">{o["titre"]}</a></li>' for o in ARTICLES if o is not a) + "</ul>")
-        groups.append(ecrire(path, a["titre"], a["desc"], body, [home, ("Actualités", BASE), (a["court"], None)], {
+        groups.append(ecrire(path, a["seo"], a["desc"], body, [home, ("Actualités", BASE), (a["court"], None)], {
             "@type": "Article", "@id": SITE + path + "#article", "headline": a["titre"], "description": a["desc"], "inLanguage": "fr",
-            "mainEntityOfPage": SITE + path, "image": SITE + "/og.png", "datePublished": VERIFIE_ISO, "dateModified": VERIFIE_ISO,
-            "author": person, "publisher": person, "about": {"@type": "Place", "name": "Differdange"}, "citation": [u for u, _ in a["sources"]]}))
+            "mainEntityOfPage": SITE + path, "image": SITE + "/og.png", "datePublished": VERIFIE_ISO, "dateModified": MODIFIE_ISO,
+            "author": person, "publisher": person, "about": {"@type": "Place", "name": "Differdange"}, "citation": [u for u, _ in a["sources"]]}, article=True, verifie=a.get("verifie", VERIFIE)))
     titre, desc = "Solaire et pompe à chaleur à Differdange : aides et partage d'électricité", (
         "Trois guides courts et sourcés pour les habitants de Differdange : e-community, aides pour la pompe à chaleur, aides pour les panneaux et la batterie.")
     body = (f'<h1>{titre}</h1><p class="standfirst">{desc}</p><ul class="art-l">' + "".join(
         f'<li><h2><a href="{BASE}{a["slug"]}/">{a["titre"]}</a></h2><p>{a["desc"]}</p></li>' for a in ARTICLES) + "</ul>")
-    groups.insert(0, ecrire(BASE, titre, desc, body, [home, ("Actualités", None)],
+    groups.insert(0, ecrire(BASE, "Differdange : aides solaires, pompe à chaleur, e-community", desc, body, [home, ("Actualités", None)],
                             {"@type": "CollectionPage", "@id": SITE + BASE, "url": SITE + BASE, "name": titre, "description": desc, "inLanguage": "fr"}))
-    p = root / "fr" / "commune" / "differdange" / "index.html"
-    s = re.sub(r"<!--ACTUS-->.*?<!--/ACTUS-->", "", p.read_text(), flags=re.S)
-    bloc = ('<!--ACTUS--><style>.art-lien a{color:var(--amber-text)}</style><section aria-labelledby="actus-h"><h2 id="actus-h">Pour les habitants de Differdange</h2><ul class="art-lien">'
-            + "".join(f'<li><a href="{BASE}{a["slug"]}/">{a["titre"]}</a></li>' for a in ARTICLES) + "</ul></section><!--/ACTUS-->\n")
-    i = s.rindex("</main>")
-    p.write_text(s[:i] + _typo(bloc) + s[i:])
+    _injecter(root / "fr" / "commune" / "differdange" / "index.html", '<section id="tailles"',
+              '<section aria-labelledby="actus-h"><h2 id="actus-h">Pour les habitants de Differdange</h2><ul class="art-lien">'
+              f'<li><a href="{SIMU}">Estimer votre reste à payer, en quatre questions</a></li>'
+              + "".join(f'<li><a href="{BASE}{a["slug"]}/">{a["titre"]}</a></li>' for a in ARTICLES) + "</ul></section>")
+    _injecter(root / "fr" / "index.html", "</main>",
+              '<section aria-labelledby="actus-h"><h2 id="actus-h">Vous habitez Differdange ?</h2><p class="art-lien">Aides, démarches et partage d\'électricité : '
+              f'<a href="{BASE}">trois guides pour les habitants</a>.</p></section>')
     return groups
 
 
