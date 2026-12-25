@@ -67,7 +67,8 @@ def etapes(L):
 def _pv():
     r = [(f"Panneaux, {k} kWc" + (" et plus" if k == 15 else ""), aide_pv(k), commune(aide_pv(k), 5000)) for k in (5, 8, 10, 15)]
     r += [(f"Batterie, {k} kWh" + (" et plus" if k == 9 else ""), aide_batterie(k), commune(aide_batterie(k), 1125)) for k in (5, 9)]
-    return [(n, eur(a), eur(b), f"<strong>{eur(a + b)}</strong>") for n, a, b in r]
+    # le total additionne les montants affichés : 1 806 + 903 = 2 709
+    return [(n, eur(a), eur(b), f"<strong>{eur(int(a + .5) + int(b + .5))}</strong>") for n, a, b in r]
 
 
 ARTICLES = [
@@ -77,7 +78,7 @@ ARTICLES = [
      "calcul": ("Calculer ce que rapporte votre surplus, en quatre questions", SIMU + "?proj=B"),
      "desc": "Prix de vente et d'achat, frais, cotisation, inscription et sortie : les tarifs publiés de l'e-community de Differdange, expliqués.",
      "chapo": "À Differdange, un habitant peut vendre son surplus solaire à ses voisins <strong>7,5 centimes le kWh</strong>, hors TVA. "
-              "Un voisin sans panneaux peut l'acheter <strong>10 ou 15,1 centimes</strong> hors TVA, selon la distance. Voici tous les frais, y compris ceux qu'on oublie.",
+              "Un voisin sans panneaux peut l'acheter <strong>10 centimes</strong> à moins de 300 m, ou <strong>15,1 centimes</strong> ailleurs dans la commune, hors TVA. Voici tous les frais, y compris ceux qu'on oublie.",
      "corps": "<h2>Les tarifs</h2>" + tableau(1, "Tarifs publiés par l'e-community, tous hors TVA.", ["", "Vous vendez", "Vous achetez"], [
          ("Prix du kWh, à moins de 300 m", "7,5 ct", "10 ct"),
          ("Prix du kWh, ailleurs dans la commune", "7,5 ct", "15,1 ct"),
@@ -88,7 +89,7 @@ ARTICLES = [
      "Plus loin dans la commune, ils s'ajoutent : 5,1 centimes par kWh. La Klima-Agence mesure les 300 mètres entre les points les plus éloignés du groupe.</p>"
      "<h2>À partir de quand vendre devient intéressant</h2><p>L'e-community compare son prix à environ 3 centimes chez un fournisseur classique. "
      "Le gain est alors de 4,5 centimes par kWh. Il faut donc partager environ <strong>111 kWh par mois</strong> pour couvrir les 5 € de frais. "
-     "C'est notre calcul, hors TVA et hors cotisation : regardez le prix de rachat écrit sur votre propre contrat.</p>"
+     "C'est notre calcul, hors TVA et hors cotisation : regardez le prix de rachat écrit sur votre propre contrat. Le calcul en quatre questions prend, lui, 2 centimes comme exemple de contrat.</p>"
      "<h2>Le prix peut-il changer ?</h2><p>Oui. Le contrat permet de modifier le tarif. Si le nouveau tarif est moins bon pour vous, vous avez 30 jours ouvrés pour le refuser.</p>"
      "<h2>S'inscrire et partir</h2>" + etapes([
          ("Vérifiez que vous pouvez entrer.", "Il faut un contrat d'électricité à son nom dans la commune. Les locataires sont admis."),
@@ -162,7 +163,9 @@ CSS = """<style>
   .art table.art-t th:last-child,.art table.art-t td:last-child{padding-right:0}.art table.art-t tbody tr:last-child>*{border-bottom:0}
   .art a,.art-lien a{color:var(--amber-text)}
   .art-ol{padding-left:1.3em;margin:10px 0}.art-ol li{margin:0 0 9px;padding-left:.25em}
-  .art-calc{font-size:16.5px;margin:16px 0 0}.art-calc a{font-weight:600}
+  .art .crumbs li{font-size:11.5px}
+  .art-calc{margin:18px 0 0}.art .art-calc a,.art .art-btn a{display:inline-flex;align-items:center;min-height:46px;box-sizing:border-box;padding:10px 18px;background:#1f3a5f;color:#fff;font-weight:600;line-height:1.3;text-decoration:none}
+  .art .art-calc a:hover,.art .art-btn a:hover{background:#16304f;text-decoration:underline}.art .art-calc a:focus-visible,.art .art-btn a:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
   .art-go{border-top:1.5px solid var(--ink);margin-top:34px;padding-top:14px}.art-go p{margin:0 0 8px}.art-go a{font-weight:600}
   .art-src{font-size:14px!important}.art-src li{font-size:14px;margin-bottom:4px}
   .art-l{list-style:none;padding:0;margin:26px 0 0}.art-l li{border-top:1px solid var(--line);padding:18px 0}.art-l h2{margin:0 0 6px}.art-l p{margin:0;color:var(--ink-2)}
@@ -222,7 +225,7 @@ def write_all(root, person):
         path = BASE + a["slug"] + "/"
         body = (f'<h1>{a["titre"]}</h1><p class="standfirst">{a["chapo"]}</p><p class="art-d">Sitraka Forler, montants vérifiés le {a.get("verifie", VERIFIE)}</p>'
                 f'<p class="art-calc"><a href="{a["calcul"][1]}">{a["calcul"][0]}</a></p>'
-                + a["corps"] + '<div class="art-go">' + "".join(f'<p><a href="{u}">{t}</a></p>' for t, u in a["liens"]) + "</div>"
+                + a["corps"] + '<div class="art-go">' + "".join(f'<p{" class=art-btn" if "/rejoindre/" in u else ""}><a href="{u}">{t}</a></p>' for t, u in a["liens"]) + "</div>"
                 + '<h2>Sources</h2><ul class="art-src">' + "".join(f'<li><a href="{u}">{t}</a></li>' for u, t in a["sources"]) + "</ul>"
                 + "<h2>À lire aussi</h2><ul>" + "".join(f'<li><a href="{BASE}{o["slug"]}/">{o["titre"]}</a></li>' for o in ARTICLES if o is not a) + "</ul>")
         groups.append(ecrire(path, a["seo"], a["desc"], body, [home, ("Actualités", BASE), (a["court"], None)], {
@@ -239,6 +242,11 @@ def write_all(root, person):
               '<section aria-labelledby="actus-h"><h2 id="actus-h">Pour les habitants de Differdange</h2><ul class="art-lien">'
               f'<li><a href="{SIMU}">Estimer votre reste à payer, en quatre questions</a></li>'
               + "".join(f'<li><a href="{BASE}{a["slug"]}/">{a["titre"]}</a></li>' for a in ARTICLES) + "</ul></section>")
+    # premier bouton de la page : le simulateur de la Ville (aides comprises), pas le simulateur national
+    p = root / "fr" / "commune" / "differdange" / "index.html"
+    t, n = re.subn(r'(cta-pair"><a href=")[^"]*(">)[^<]*(<span>)', lambda m: m[1] + SIMU + m[2] + _typo("Votre reste à payer à Differdange, aides de la Ville comprises ") + m[3], p.read_text(), count=1)
+    assert n == 1, "bouton du simulateur introuvable"
+    p.write_text(t)
     _injecter(root / "fr" / "index.html", "</main>",
               '<section aria-labelledby="actus-h"><h2 id="actus-h">Vous habitez Differdange ?</h2><p class="art-lien">Aides, démarches et partage d\'électricité : '
               f'<a href="{BASE}">trois guides pour les habitants</a>.</p></section>')
